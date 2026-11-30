@@ -179,7 +179,7 @@ Enable automated checks on commit:
 git config core.hooksPath .githooks
 ```
 
-Runs RuboCop and the full test suite before each commit. Skips for documentation-only changes.
+Runs RuboCop before each commit; tests run in CI on the pull request. Skips for documentation-only changes.
 
 ## License
 
