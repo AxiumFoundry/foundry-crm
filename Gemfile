@@ -48,7 +48,7 @@ gem "honeybadger", "~> 6.1"
 gem "friendly_id", "~> 5.5"
 
 # AI chat widget
-gem "ruby_llm"
+gem "ruby_llm", "~> 2.2"
 gem "neighbor"
 
 gem "pagy"
