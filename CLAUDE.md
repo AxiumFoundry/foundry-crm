@@ -92,8 +92,8 @@ git config core.hooksPath .githooks
 
 **Automatic checks on commit:**
 - RuboCop (when Ruby/YAML files changed, lints all files for consistency)
-- Full test suite (`bin/rails test --fail-fast`)
-- System tests (`bin/rails test:system --fail-fast`)
+
+The hook does not run tests. The full suite and the system tests run once, in GitHub Actions on the pull request (`.github/workflows/ci.yml`); read the result with `gh pr checks` and merge only when it is green. Before pushing, run the tests for what changed.
 
 **What triggers checks:**
 - Code files: `.rb`, `.rake`, `.erb`, `.js`, `.jsx`, `.ts`, `.tsx`, `.gemspec`
@@ -108,7 +108,6 @@ Skips all checks for documentation-only commits (*.md, *.txt, etc).
 If checks fail:
 ```bash
 bundle exec rubocop -A  # Auto-fix RuboCop violations
-rails test              # Fix failing tests
 ```
 
 ### Workflow
@@ -117,8 +116,8 @@ rails test              # Fix failing tests
 git checkout -b feature/name
 # make changes
 git add .
-git commit -m "Add feature: description"  # Runs pre-commit checks automatically
-git push origin feature/name
+git commit -m "Add feature: description"  # Runs RuboCop
+git push origin feature/name                # CI runs the tests on the pull request
 ```
 
 ## Assets

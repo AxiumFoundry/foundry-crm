@@ -33,7 +33,7 @@ echo "=================================================="
 echo "Pre-commit checks (code changes detected)"
 echo "=================================================="
 
-# 1. RuboCop (runs on all files for consistency with full test suite)
+# RuboCop on all files. Tests run once, in the GitHub Actions CI on the pull request.
 RUBOCOP_FILES=$(echo "$STAGED_FILES" | grep -E '\.(rb|rake|erb|gemspec|yml|yaml)$' || true)
 if [ -n "$RUBOCOP_FILES" ]; then
   echo ""
@@ -51,28 +51,6 @@ else
   echo ""
   echo "1️⃣  Skipping RuboCop (no Ruby/YAML files changed)"
 fi
-
-# 2. Run full test suite for any code changes
-echo ""
-echo "2️⃣  Running test suite..."
-run_in_container "bin/rails test --fail-fast" || {
-  echo ""
-  echo "❌ Tests failed. Please fix them before committing."
-  exit 1
-}
-
-echo "✅ Tests passed"
-
-# 3. Run system tests
-echo ""
-echo "3️⃣  Running system tests..."
-run_in_container "bin/rails test:system --fail-fast" || {
-  echo ""
-  echo "❌ System tests failed. Please fix them before committing."
-  exit 1
-}
-
-echo "✅ System tests passed"
 
 echo ""
 echo "=================================================="
